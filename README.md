@@ -10,7 +10,7 @@
 ## 먼저 있어야 하는 것
 
 - [허더](https://herdr.dev) 0.9.5 이상
-- [ide-mod](https://github.com/jkf87/ide-mod) (선택). 작업반장과 워커의 연결을 이 기록에서 읽습니다. 없으면 모든 세션이 「혼자 도는 세션」으로 보이고, 연결은 캔버스에서 손으로 정합니다.
+- [ide-mod](https://github.com/jkf87/ide-mod) (선택). 작업반장과 워커의 연결을 이 기록에서 읽습니다. 없으면 모든 세션이 「혼자 도는 세션」으로 보이고, 연결은 캔버스에서 손으로 정합니다. 캐시 데우기에는 0.32.0 이상이 있어야 합니다.
 
 앱은 자기가 설치된 컴퓨터의 허더만 봅니다. 윈도우 앱은 WSL 안의 허더를, 두 앱 모두 SSH로 붙인 다른 컴퓨터의 세션을 보지 못합니다.
 
@@ -18,8 +18,8 @@
 
 | 컴퓨터 | 내려받기 | 필요한 것 |
 |---|---|---|
-| 맥 | [HerdrCanvas_1.0.1_universal.dmg](https://github.com/jkf87/herdr-canvas/releases/download/v1.0.1/HerdrCanvas_1.0.1_universal.dmg) (4.5MB) | macOS 13 이상 (애플 실리콘·인텔) |
-| 윈도우 | [HerdrCanvas_1.0.1_x64-setup.exe](https://github.com/jkf87/herdr-canvas/releases/download/v1.0.1/HerdrCanvas_1.0.1_x64-setup.exe) (1.8MB) | Windows 10·11 (64비트) |
+| 맥 | [HerdrCanvas_1.0.2_universal.dmg](https://github.com/jkf87/herdr-canvas/releases/download/v1.0.2/HerdrCanvas_1.0.2_universal.dmg) (4.5MB) | macOS 13 이상 (애플 실리콘·인텔) |
+| 윈도우 | [HerdrCanvas_1.0.2_x64-setup.exe](https://github.com/jkf87/herdr-canvas/releases/download/v1.0.2/HerdrCanvas_1.0.2_x64-setup.exe) (1.9MB) | Windows 10·11 (64비트) |
 
 애플과 마이크로소프트의 유료 서명을 받지 않아 처음 한 번 경고가 나옵니다. 아래 SHA-256과 같은 파일인지 확인한 뒤 넘기세요.
 
@@ -43,11 +43,21 @@
 ### 파일 확인 (SHA-256)
 
 ```
-d02bc97b835888d6fd59340aaa448300fe96ad33ce1fbd9efe78bc124e54582b  HerdrCanvas_1.0.1_universal.dmg
-0132d3cf980a83bea761b6400840685a91de3896ce9dff9afc606bf057bbf1ec  HerdrCanvas_1.0.1_x64-setup.exe
+7fd5af689ff33cafd8a72c89041b485755d4333319d08c0bebff0c6911a21f24  HerdrCanvas_1.0.2_universal.dmg
+c27295a7d352862e7eb064811a81c1ca86d7e240f9084408871b5792163fe51c  HerdrCanvas_1.0.2_x64-setup.exe
 ```
 
 맥은 `shasum -a 256 파일이름`, 윈도우 PowerShell은 `Get-FileHash 파일이름`으로 봅니다.
+
+## 캐시 데우기 (1.0.2)
+
+쉬는 세션의 프롬프트 캐시가 사라지기 전에 한 번 읽어 살려 두는 일을 ide-mod가 합니다. 「캐시 데우기」 칸에서 전부 켜기, 전부 끄기, 고른 것만 켜기를 할 수 있습니다.
+
+- Claude: 처음부터 켜져 있습니다.
+- Codex: 직접 켠 세션만 데웁니다. 전부 켜기에는 들어가지 않습니다. 윈도우에서는 아직 데우지 않습니다.
+- agy: 데우지 않고 상태만 보여 줍니다.
+- 한 번 데울 때마다 그 대화 전체를 캐시에서 읽는 사용량이 듭니다.
+- ide-mod를 올리기 전에 켠 세션은 「모름」으로 보입니다. 그 세션에서 `/reload-plugins`를 실행하거나 새로 열면 됩니다.
 
 ## 조심할 것
 
@@ -64,6 +74,7 @@ d02bc97b835888d6fd59340aaa448300fe96ad33ce1fbd9efe78bc124e54582b  HerdrCanvas_1.
 - Windows 11, 허더 0.9.5: 설치, 켜기, 창 모양, 최소화, 창 닫기, 제거와 앱 안 서버의 접근 차단
 - Windows 11 두 대: 앱과 같은 코드의 시험용 실행 파일이 허더와 같은 수의 세션을 읽는 것
 - 닫기, 갈구기, 다시 열기: 맥의 시험용 허더 세션에서 같은 코드의 실행 파일로 확인
+- 캐시 데우기 켜고 끄기: 맥의 시험용 허더 세션에서 Claude 두 개, 같은 코드의 실행 파일로 확인
 
 확인하지 않은 것
 
@@ -72,6 +83,8 @@ d02bc97b835888d6fd59340aaa448300fe96ad33ce1fbd9efe78bc124e54582b  HerdrCanvas_1.
 - 인텔 맥, macOS 13~15, Windows 10
 - 인터넷에서 받은 파일로 경고를 넘기는 순서
 - claude 말고 다른 에이전트가 떠 있는 윈도우 컴퓨터
+- 캐시 데우기를 화면에서 켠 Codex 세션이 실제로 85분 뒤 데워지는 것
+- 윈도우에서 실제 세션의 캐시 데우기 켜고 끄기
 
 ## 문제 알리기
 
