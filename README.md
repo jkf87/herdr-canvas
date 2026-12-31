@@ -4,6 +4,7 @@
 
 **허더 공식 앱이 아닙니다.** 허더를 만든 곳과 관계가 없습니다.
 
+- 소개: https://jkf87.github.io/herdr-canvas/
 - 내려받기: [Releases](https://github.com/jkf87/herdr-canvas/releases)
 
 ## 먼저 있어야 하는 것
