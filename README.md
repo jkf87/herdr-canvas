@@ -10,7 +10,7 @@
 ## 먼저 있어야 하는 것
 
 - [허더](https://herdr.dev) 0.9.5 이상
-- [ide-mod](https://github.com/jkf87/ide-mod) (선택). 작업반장과 워커의 연결을 이 기록에서 읽습니다. 없으면 모든 세션이 「혼자 도는 세션」으로 보이고, 연결은 캔버스에서 손으로 정합니다. 캐시 데우기에는 0.32.0 이상이 있어야 합니다.
+- [ide-mod](https://github.com/jkf87/ide-mod) (선택). 작업반장과 워커의 연결을 이 기록에서 읽습니다. 없으면 모든 세션이 따로 보이고, 연결은 캔버스에서 손으로 정합니다. 캐시 데우기에는 0.32.0 이상이 있어야 합니다.
 
 다른 컴퓨터의 세션도 보려면 그 컴퓨터를 허더에 먼저 등록합니다(`herdr machine add`). 등록하지 않았으면 앱은 자기가 설치된 컴퓨터의 허더만 봅니다. 윈도우 앱은 WSL 안의 허더를 보지 못합니다.
 
@@ -18,8 +18,8 @@
 
 | 컴퓨터 | 내려받기 | 필요한 것 |
 |---|---|---|
-| 맥 | [HerdrCanvas_1.1.0_universal.dmg](https://github.com/jkf87/herdr-canvas/releases/download/v1.1.0/HerdrCanvas_1.1.0_universal.dmg) (4.6MB) | macOS 13 이상 (애플 실리콘·인텔) |
-| 윈도우 | [HerdrCanvas_1.1.0_x64-setup.exe](https://github.com/jkf87/herdr-canvas/releases/download/v1.1.0/HerdrCanvas_1.1.0_x64-setup.exe) (1.9MB) | Windows 10·11 (64비트) |
+| 맥 | [HerdrCanvas_1.2.0_universal.dmg](https://github.com/jkf87/herdr-canvas/releases/download/v1.2.0/HerdrCanvas_1.2.0_universal.dmg) (4.6MB) | macOS 13 이상 (애플 실리콘·인텔) |
+| 윈도우 | [HerdrCanvas_1.2.0_x64-setup.exe](https://github.com/jkf87/herdr-canvas/releases/download/v1.2.0/HerdrCanvas_1.2.0_x64-setup.exe) (1.9MB) | Windows 10·11 (64비트) |
 
 애플과 마이크로소프트의 유료 서명을 받지 않아 처음 한 번 경고가 나옵니다. 아래 SHA-256과 같은 파일인지 확인한 뒤 넘기세요.
 
@@ -43,15 +43,23 @@
 ### 파일 확인 (SHA-256)
 
 ```
-43649fd6f6be4635b543002af5f02d00ee98c46f7fcc7eabeb8c5c576a7d6fcb  HerdrCanvas_1.1.0_universal.dmg
-9c94194a0e8941d0df5de22c470e3e54c300aaa13e45dfbd518034c2ae4988f2  HerdrCanvas_1.1.0_x64-setup.exe
+e2417daac21b8ac16b24df686179daaaded5626809576f466f172ed423ae9e8a  HerdrCanvas_1.2.0_universal.dmg
+9f5c60e80beda337ee75449a3d0d99498aa3ecf4c7ba5873ac368ba1a8cfadc8  HerdrCanvas_1.2.0_x64-setup.exe
 ```
 
 맥은 `shasum -a 256 파일이름`, 윈도우 PowerShell은 `Get-FileHash 파일이름`으로 봅니다.
 
-## 다른 컴퓨터의 세션 (1.1.0)
+## 한 화면에 모두 보기 (1.2.0)
 
-허더에 등록한 컴퓨터마다 이름, 연결 상태, AI 수와 세션이 화면 아래쪽에 보입니다. 접거나 숨길 수 있고, 숨긴 컴퓨터는 읽지 않습니다.
+- 작업반장과 워커, 혼자 도는 세션, 다른 컴퓨터의 세션이 캔버스 하나에 카드로 보입니다. 워커는 작업반장 아래에 선으로 이어집니다.
+- 세션이 많으면 글자는 그대로 두고 카드를 두 줄, 한 줄로 낮춥니다. 그래도 넘치면 캔버스를 내려 봅니다.
+- 급한 순서로 놓습니다. 확인 대기, 놀고 있음, 일하는 중과 기다리는 중, 쉬는 중 순서입니다. 새 상태가 60초(확인 대기는 10초) 이어져야 자리를 바꿉니다. 카드를 골랐거나 내려 보는 동안에는 바꾸지 않습니다.
+- 위쪽 숫자는 모든 컴퓨터의 합계입니다. 누르면 그 상태의 카드만 도드라집니다. 「확인 대기」를 누르면 그 세션이 열립니다.
+- AI가 아닌 셸은 「셸 4」처럼 접혀 있습니다. 누르면 펼쳐집니다.
+
+## 다른 컴퓨터의 세션
+
+허더에 등록한 컴퓨터마다 이름, 연결 상태, AI 수와 세션이 같은 캔버스에 상자로 보입니다. 상자의 「⋯」에서 접거나 숨길 수 있고, 숨긴 컴퓨터는 읽지 않습니다.
 
 | | 이 컴퓨터 | 다른 컴퓨터 |
 |---|---|---|
