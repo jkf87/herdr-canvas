@@ -12,14 +12,14 @@
 - [허더](https://herdr.dev) 0.9.5 이상
 - [ide-mod](https://github.com/jkf87/ide-mod) (선택). 작업반장과 워커의 연결을 이 기록에서 읽습니다. 없으면 모든 세션이 「혼자 도는 세션」으로 보이고, 연결은 캔버스에서 손으로 정합니다. 캐시 데우기에는 0.32.0 이상이 있어야 합니다.
 
-앱은 자기가 설치된 컴퓨터의 허더만 봅니다. 윈도우 앱은 WSL 안의 허더를, 두 앱 모두 SSH로 붙인 다른 컴퓨터의 세션을 보지 못합니다.
+다른 컴퓨터의 세션도 보려면 그 컴퓨터를 허더에 먼저 등록합니다(`herdr machine add`). 등록하지 않았으면 앱은 자기가 설치된 컴퓨터의 허더만 봅니다. 윈도우 앱은 WSL 안의 허더를 보지 못합니다.
 
 ## 설치
 
 | 컴퓨터 | 내려받기 | 필요한 것 |
 |---|---|---|
-| 맥 | [HerdrCanvas_1.0.2_universal.dmg](https://github.com/jkf87/herdr-canvas/releases/download/v1.0.2/HerdrCanvas_1.0.2_universal.dmg) (4.5MB) | macOS 13 이상 (애플 실리콘·인텔) |
-| 윈도우 | [HerdrCanvas_1.0.2_x64-setup.exe](https://github.com/jkf87/herdr-canvas/releases/download/v1.0.2/HerdrCanvas_1.0.2_x64-setup.exe) (1.9MB) | Windows 10·11 (64비트) |
+| 맥 | [HerdrCanvas_1.1.0_universal.dmg](https://github.com/jkf87/herdr-canvas/releases/download/v1.1.0/HerdrCanvas_1.1.0_universal.dmg) (4.6MB) | macOS 13 이상 (애플 실리콘·인텔) |
+| 윈도우 | [HerdrCanvas_1.1.0_x64-setup.exe](https://github.com/jkf87/herdr-canvas/releases/download/v1.1.0/HerdrCanvas_1.1.0_x64-setup.exe) (1.9MB) | Windows 10·11 (64비트) |
 
 애플과 마이크로소프트의 유료 서명을 받지 않아 처음 한 번 경고가 나옵니다. 아래 SHA-256과 같은 파일인지 확인한 뒤 넘기세요.
 
@@ -43,13 +43,30 @@
 ### 파일 확인 (SHA-256)
 
 ```
-7fd5af689ff33cafd8a72c89041b485755d4333319d08c0bebff0c6911a21f24  HerdrCanvas_1.0.2_universal.dmg
-c27295a7d352862e7eb064811a81c1ca86d7e240f9084408871b5792163fe51c  HerdrCanvas_1.0.2_x64-setup.exe
+43649fd6f6be4635b543002af5f02d00ee98c46f7fcc7eabeb8c5c576a7d6fcb  HerdrCanvas_1.1.0_universal.dmg
+9c94194a0e8941d0df5de22c470e3e54c300aaa13e45dfbd518034c2ae4988f2  HerdrCanvas_1.1.0_x64-setup.exe
 ```
 
 맥은 `shasum -a 256 파일이름`, 윈도우 PowerShell은 `Get-FileHash 파일이름`으로 봅니다.
 
-## 캐시 데우기 (1.0.2)
+## 다른 컴퓨터의 세션 (1.1.0)
+
+허더에 등록한 컴퓨터마다 이름, 연결 상태, AI 수와 세션이 화면 아래쪽에 보입니다. 접거나 숨길 수 있고, 숨긴 컴퓨터는 읽지 않습니다.
+
+| | 이 컴퓨터 | 다른 컴퓨터 |
+|---|---|---|
+| 일하는 중·확인 대기·쉬는 중 | 됨 | 됨 |
+| 화면 보기, 갈구기, 닫기 | 됨 | 하나씩 됨 |
+| 뒤에서 도는 명령 | 찾아서 닫기를 막음 | **알 수 없음.** 닫기 전에 알림 |
+| 「정리할 것」, 여러 개 한꺼번에 닫기 | 됨 | 안 됨 |
+| 작업반장·워커 연결, 고아, 토큰, 메모리 | 됨 | 알 수 없음 |
+| 허더에서 보기, 캐시 데우기 | 됨 | 안 됨 |
+
+- 앱은 허더의 `herdr --machine` 명령만 씁니다. 컴퓨터를 등록하거나 지우지 않고, 비밀번호를 묻지 않습니다. 연결되지 않으면 터미널에서 `herdr machine reconnect <이름>`을 실행하세요.
+- 다른 컴퓨터는 창이 보이는 동안 15초마다 읽습니다. 실패하면 간격을 5분까지 늘립니다.
+- 다른 컴퓨터에서 닫은 세션의 마지막 화면은 앱이 있는 컴퓨터에 저장됩니다.
+
+## 캐시 데우기
 
 쉬는 세션의 프롬프트 캐시가 사라지기 전에 한 번 읽어 살려 두는 일을 ide-mod가 합니다. 「캐시 데우기」 칸에서 전부 켜기, 전부 끄기, 고른 것만 켜기를 할 수 있습니다.
 
@@ -74,12 +91,14 @@ c27295a7d352862e7eb064811a81c1ca86d7e240f9084408871b5792163fe51c  HerdrCanvas_1.
 - Windows 11, 허더 0.9.5: 설치, 켜기, 창 모양, 최소화, 창 닫기, 제거와 앱 안 서버의 접근 차단
 - Windows 11 두 대: 앱과 같은 코드의 시험용 실행 파일이 허더와 같은 수의 세션을 읽는 것
 - 닫기, 갈구기, 다시 열기: 맥의 시험용 허더 세션에서 같은 코드의 실행 파일로 확인
+- 다른 컴퓨터의 세션: 설치한 맥 앱에서 맥 두 대와 Windows 두 대를 읽는 것. 닫기와 갈구기는 다른 맥의 시험용 탭에서 같은 코드의 실행 파일로 확인
 - 캐시 데우기 켜고 끄기: 맥의 시험용 허더 세션에서 Claude 두 개, 같은 코드의 실행 파일로 확인
 
 확인하지 않은 것
 
 - 윈도우 앱 창에서 실제 허더 세션을 보는 것 (창 모양은 지어낸 세션으로 확인)
 - 윈도우에서 닫기, 갈구기, 다시 열기를 실제 허더에 해 보는 것
+- 다른 Windows 컴퓨터의 세션을 닫거나 갈구는 것, 윈도우 앱에서 다른 컴퓨터를 실제로 보는 것
 - 인텔 맥, macOS 13~15, Windows 10
 - 인터넷에서 받은 파일로 경고를 넘기는 순서
 - claude 말고 다른 에이전트가 떠 있는 윈도우 컴퓨터
