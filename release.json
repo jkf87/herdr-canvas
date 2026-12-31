@@ -1,29 +1,30 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "stage": "",
   "date": "2026-12-31",
-  "base": "https://github.com/jkf87/herdr-canvas/releases/download/v1.1.0/",
+  "base": "https://github.com/jkf87/herdr-canvas/releases/download/v1.2.0/",
   "files": {
     "mac": {
-      "name": "HerdrCanvas_1.1.0_universal.dmg",
-      "bytes": 4628523,
-      "sha256": "43649fd6f6be4635b543002af5f02d00ee98c46f7fcc7eabeb8c5c576a7d6fcb",
+      "name": "HerdrCanvas_1.2.0_universal.dmg",
+      "bytes": 4637000,
+      "sha256": "e2417daac21b8ac16b24df686179daaaded5626809576f466f172ed423ae9e8a",
       "os": "macOS 13 이상 (애플 실리콘·인텔)"
     },
     "win": {
-      "name": "HerdrCanvas_1.1.0_x64-setup.exe",
-      "bytes": 1915171,
-      "sha256": "9c94194a0e8941d0df5de22c470e3e54c300aaa13e45dfbd518034c2ae4988f2",
+      "name": "HerdrCanvas_1.2.0_x64-setup.exe",
+      "bytes": 1911304,
+      "sha256": "9f5c60e80beda337ee75449a3d0d99498aa3ecf4c7ba5873ac368ba1a8cfadc8",
       "os": "Windows 10·11 (64비트)"
     }
   },
   "tested": [
-    "macOS 26.5 애플 실리콘, 허더 0.9.5: 설치한 앱에서 세션 59개가 보이는 것",
+    "macOS 26.5 애플 실리콘, 허더 0.9.5: 설치한 1.0 앱에서 세션 59개가 보이는 것",
     "Windows 11, 허더 0.9.5: 설치, 켜기, 창 모양, 최소화, 창 닫기, 제거와 앱 안 서버의 접근 차단",
     "Windows 11 두 대: 앱과 같은 코드의 시험용 실행 파일이 허더와 같은 수의 세션을 읽는 것",
     "닫기, 갈구기, 다시 열기: 맥의 시험용 허더 세션에서 같은 코드의 실행 파일로 확인",
     "캐시 데우기 켜고 끄기: 맥의 시험용 허더 세션에서 Claude 두 개, 같은 코드의 실행 파일로 확인",
-    "다른 컴퓨터의 세션: 설치한 맥 앱에서 맥 두 대와 Windows 두 대를 읽는 것. 닫기와 갈구기는 다른 맥의 시험용 탭에서 같은 코드의 실행 파일로 확인"
+    "다른 컴퓨터의 세션: 설치한 1.1.0 맥 앱에서 맥 두 대와 Windows 두 대를 읽는 것. 닫기와 갈구기는 다른 맥의 시험용 탭에서 같은 코드의 실행 파일로 확인",
+    "한 화면 캔버스(1.2.0): 맥의 브라우저에서 이 컴퓨터와 다른 컴퓨터 네 대의 세션을 읽는 것"
   ],
   "untested": [
     "윈도우 앱 창에서 실제 허더 세션을 보는 것 (창 모양은 지어낸 세션으로 확인)",

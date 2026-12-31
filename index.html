@@ -47,10 +47,10 @@
 <main id="main">
   <figure class="wrap shot first">
       <picture>
-        <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="img/all-phone-dark.webp" width="1112" height="552">
-        <source media="(max-width: 640px)" srcset="img/all-phone.webp" width="1112" height="552">
+        <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="img/all-phone-dark.webp" width="1126" height="496">
+        <source media="(max-width: 640px)" srcset="img/all-phone.webp" width="1126" height="496">
         <source media="(prefers-color-scheme: dark)" srcset="img/all-dark.webp" width="2880" height="1520">
-        <img src="img/all.webp" width="2880" height="1520" alt="허더 캔버스 전체 화면. 작업반장 카드 네 개와 닫힌 작업반장 하나가 있고, 카드마다 워커의 상태가 작은 표시로 보인다.">
+        <img src="img/all.webp" width="2880" height="1520" alt="허더 캔버스 전체 화면. 작업반장 네 명과 닫힌 작업반장 하나 아래에 워커 카드가 선으로 이어지고, 혼자 도는 세션도 같은 캔버스에 카드로 보인다.">
       </picture>
     <figcaption>이 페이지의 화면 그림은 모두 지어낸 세션으로 찍었습니다.</figcaption>
   </figure>
@@ -60,15 +60,15 @@
     <article class="job">
       <div>
         <h3>누가 누구에게 맡겼는지 보기</h3>
-        <p>작업반장 카드를 누르면 워커가 옆으로 펼쳐집니다. 오른쪽 칸에는 받은 일, 마지막 답, 작업 폴더, 메모리가 나옵니다.</p>
+        <p>워커는 작업반장 카드 아래에 선으로 이어집니다. 카드를 누르면 오른쪽 칸에 받은 일, 마지막 답, 작업 폴더, 메모리가 나옵니다.</p>
         <p>「허더에서 보기」를 누르면 허더가 그 세션으로 옮겨 갑니다. 연결이 틀렸으면 「작업반장 바꾸기」로 고칩니다.</p>
       </div>
       <figure class="shot">
       <picture>
-        <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="img/open-phone-dark.webp" width="1120" height="536">
-        <source media="(max-width: 640px)" srcset="img/open-phone.webp" width="1120" height="536">
-        <source media="(prefers-color-scheme: dark)" srcset="img/open-dark.webp" width="1836" height="1296">
-        <img src="img/open.webp" width="1836" height="1296" alt="결제 화면 고치기 작업반장을 펼친 화면. 워커 세 개가 선으로 이어지고, 오른쪽 칸에 받은 일과 마지막 답이 보인다." loading="lazy">
+        <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="img/open-phone-dark.webp" width="567" height="556">
+        <source media="(max-width: 640px)" srcset="img/open-phone.webp" width="567" height="556">
+        <source media="(prefers-color-scheme: dark)" srcset="img/open-dark.webp" width="2308" height="1296">
+        <img src="img/open.webp" width="2308" height="1296" alt="결제 화면 고치기 작업반장을 고른 화면. 워커 세 개가 선으로 이어지고, 오른쪽 칸에 받은 일과 마지막 답이 보인다." loading="lazy">
       </picture>
       </figure>
     </article>
@@ -94,7 +94,7 @@
     </article>
     <article class="job text" id="machines">
       <h3>다른 컴퓨터의 세션도 같이 보기</h3>
-      <p>허더에 등록해 둔 컴퓨터의 세션이 컴퓨터별로 나뉘어 아래에 보입니다. 확인을 기다리는 세션이 있으면 맨 위에 표시되고, 누르면 바로 열립니다. 화면을 보고, 갈구고, 하나씩 닫을 수 있습니다.</p>
+      <p>허더에 등록해 둔 컴퓨터의 세션이 같은 캔버스에 컴퓨터별 상자로 보입니다. 위쪽 숫자는 모든 컴퓨터의 합계입니다. 「확인 대기」를 누르면 확인을 기다리는 세션이 바로 열립니다. 화면을 보고, 갈구고, 하나씩 닫을 수 있습니다.</p>
       <p>다른 컴퓨터에서는 뒤에서 도는 명령이 있는지 알 수 없습니다. 그래서 「정리할 것」에 올리지 않고, 닫기 전에 모른다고 알립니다. 작업반장과 워커의 연결, 토큰, 메모리도 보이지 않습니다.</p>
     </article>
     <article class="job text" id="warm">
@@ -122,7 +122,7 @@
     <h2>먼저 있어야 하는 것</h2>
     <ul class="plain">
       <li><b>허더 0.9.5 이상.</b> <a href="https://herdr.dev">herdr.dev</a>에서 받습니다. 허더가 켜져 있어야 세션이 보입니다.</li>
-      <li><b>ide-mod (선택).</b> 작업반장과 워커의 연결은 <a href="https://github.com/jkf87/ide-mod" class="nb">ide-mod</a>가 남긴 기록에서 읽습니다. 기록이 없으면 모든 세션이 「혼자 도는 세션」에 모입니다. 그때는 캔버스에서 작업반장을 손으로 정할 수 있습니다. 캐시 데우기에는 ide-mod 0.32.0 이상이 있어야 합니다.</li>
+      <li><b>ide-mod (선택).</b> 작업반장과 워커의 연결은 <a href="https://github.com/jkf87/ide-mod" class="nb">ide-mod</a>가 남긴 기록에서 읽습니다. 기록이 없으면 모든 세션이 따로 보입니다. 그때는 캔버스에서 작업반장을 손으로 정할 수 있습니다. 캐시 데우기에는 ide-mod 0.32.0 이상이 있어야 합니다.</li>
       <li><b>다른 컴퓨터를 보려면 허더에 등록.</b> 터미널에서 <code>herdr machine add</code>로 먼저 등록합니다. 등록하지 않았으면 앱은 자기가 설치된 컴퓨터의 허더만 봅니다. 윈도우 앱은 WSL 안에서 켠 허더를 보지 못합니다.</li>
       <li><b>맥.</b> <span id="need-mac">필요한 macOS 판은 설치 파일과 함께 적습니다.</span></li>
       <li><b>윈도우.</b> <span id="need-win">필요한 Windows 판은 설치 파일과 함께 적습니다.</span></li>
@@ -180,7 +180,7 @@
   <section class="wrap two" id="files">
     <h2>파일 확인</h2>
     <div>
-      <p id="ver">1.1.0</p>
+      <p id="ver">1.2.0</p>
       <div class="pair">
         <div class="box"><h3>맥</h3><p><code id="name-mac">준비 중</code></p><p>크기: <span id="size-mac">준비 중</span></p><p>SHA-256: <code id="sum-mac">준비 중</code></p></div>
         <div class="box"><h3>윈도우</h3><p><code id="name-win">준비 중</code></p><p>크기: <span id="size-win">준비 중</span></p><p>SHA-256: <code id="sum-win">준비 중</code></p></div>
