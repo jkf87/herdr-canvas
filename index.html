@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>허더 캔버스 — 작업반장과 워커를 한 화면에</title>
+<meta name="description" content="허더에 떠 있는 에이전트 세션을 작업반장과 워커로 이어 보여 주고, 멈춘 세션과 빈 셸을 정리하는 맥·윈도우 앱입니다.">
+<meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151816" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://jkf87.github.io/herdr-canvas/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://jkf87.github.io/herdr-canvas/">
+<meta property="og:title" content="허더 캔버스">
+<meta property="og:description" content="허더에 떠 있는 작업반장과 워커를 한 화면에서 보고 정리합니다. 허더 공식 앱이 아닙니다.">
+<meta property="og:image" content="https://jkf87.github.io/herdr-canvas/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="허더 캔버스 화면. 작업반장 카드에서 워커 세 개로 선이 이어져 있다.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="page.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="이 페이지의 차례">
+      <a class="brand" href="#main"><img src="img/icon.svg" alt="" width="32" height="32">허더 캔버스</a>
+      <ul><li><a href="#install">설치</a></li><li><a href="#care">조심할 것</a></li></ul>
+    </nav>
+    <h1>허더의 작업반장과 워커를 <span class="nb">한 화면에서</span> 보고 정리합니다</h1>
+    <p class="lead">허더에 에이전트 세션을 여럿 띄워 두면 누가 누구에게 일을 맡겼는지, 어느 세션이 멈췄는지 알기 어렵습니다. 허더 캔버스는 그 관계를 선으로 잇고, 멈춘 세션과 빈 셸을 골라 닫게 해 줍니다.</p>
+    <p class="notice">허더 공식 앱이 아닙니다.</p>
+    <div class="get">
+      <a class="dl" id="dl-mac" aria-disabled="true"><b>맥용 내려받기</b><span>준비 중</span></a>
+      <a class="dl" id="dl-win" aria-disabled="true"><b>윈도우용 내려받기</b><span>준비 중</span></a>
+    </div>
+    <noscript><p>스크립트가 꺼져 있어 내려받기 단추를 켜지 못했습니다. <a href="https://github.com/jkf87/herdr-canvas/releases">GitHub 릴리스</a>에서 받으세요.</p></noscript>
+    <p class="sub">무료 · 처음 열 때 경고가 나옵니다. <a href="#install">넘기는 법</a></p>
+  </div>
+</header>
+
+<main id="main">
+  <figure class="wrap shot first">
+      <picture>
+        <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="img/all-phone-dark.webp" width="1112" height="552">
+        <source media="(max-width: 640px)" srcset="img/all-phone.webp" width="1112" height="552">
+        <source media="(prefers-color-scheme: dark)" srcset="img/all-dark.webp" width="2880" height="1520">
+        <img src="img/all.webp" width="2880" height="1520" alt="허더 캔버스 전체 화면. 작업반장 카드 네 개와 닫힌 작업반장 하나가 있고, 카드마다 워커의 상태가 작은 표시로 보인다.">
+      </picture>
+    <figcaption>이 페이지의 화면 그림은 모두 지어낸 세션으로 찍었습니다.</figcaption>
+  </figure>
+
+  <section class="wrap" id="do">
+    <h2>하는 일</h2>
+    <article class="job">
+      <div>
+        <h3>누가 누구에게 맡겼는지 보기</h3>
+        <p>작업반장 카드를 누르면 워커가 옆으로 펼쳐집니다. 오른쪽 칸에는 받은 일, 마지막 답, 작업 폴더, 메모리가 나옵니다.</p>
+        <p>「허더에서 보기」를 누르면 허더가 그 세션으로 옮겨 갑니다. 연결이 틀렸으면 「작업반장 바꾸기」로 고칩니다.</p>
+      </div>
+      <figure class="shot">
+      <picture>
+        <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="img/open-phone-dark.webp" width="1120" height="536">
+        <source media="(max-width: 640px)" srcset="img/open-phone.webp" width="1120" height="536">
+        <source media="(prefers-color-scheme: dark)" srcset="img/open-dark.webp" width="1836" height="1296">
+        <img src="img/open.webp" width="1836" height="1296" alt="결제 화면 고치기 작업반장을 펼친 화면. 워커 세 개가 선으로 이어지고, 오른쪽 칸에 받은 일과 마지막 답이 보인다." loading="lazy">
+      </picture>
+      </figure>
+    </article>
+    <article class="job">
+      <div>
+        <h3>정리할 것만 모아 닫기</h3>
+        <p>왼쪽에 고아, 빈 셸, 끝난 세션, 놀고 있는 세션이 모입니다. 여러 개를 골라 한 번에 닫을 수 있고, 닫기 전에 목록을 다시 보여 줍니다.</p>
+        <p>일하는 중이거나 확인을 기다리는 세션은 닫지 않습니다. 뒤에서 도는 명령을 찾은 세션도 닫지 않습니다.</p>
+        <p>닫은 세션은 「닫은 것」에 남습니다. 대화 번호를 아는 세션은 거기서 다시 열 수 있습니다.</p>
+      </div>
+      <figure class="shot">
+      <picture>
+        <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="img/clean-phone-dark.webp" width="572" height="1616">
+        <source media="(max-width: 640px)" srcset="img/clean-phone.webp" width="572" height="1616">
+        <source media="(prefers-color-scheme: dark)" srcset="img/clean-dark.webp" width="1720" height="1720">
+        <img src="img/clean.webp" width="1720" height="1720" alt="왼쪽 정리할 것 목록에서 고아 둘과 끝난 세션 하나를 고른 화면. 아래에 닫기와 갈구기 단추가 있다." loading="lazy">
+      </picture>
+      </figure>
+    </article>
+    <article class="job text">
+      <h3>멈춘 세션 갈구기</h3>
+      <p>「갈구기」는 멈춘 세션에 글을 보내는 단추입니다. 기본 글은 남은 일이 있으면 이어서 하고, 끝났으면 결과를 한 줄로 답하라는 내용입니다. 보내기 전에 고칠 수 있습니다.</p>
+    </article>
+  </section>
+
+  <section class="wrap two" id="states">
+    <h2>상태 표시</h2>
+    <ul class="states">
+        <li class="s"><svg class="c-work" viewBox="0 0 12 12" aria-hidden="true"><circle class="mark" cx="6" cy="6" r="5"/></svg><b>일하는 중</b><span>에이전트가 지금 답을 만들고 있습니다.</span></li>
+        <li class="s"><svg class="c-wait" viewBox="0 0 12 12" aria-hidden="true"><path class="mark" d="M2 .8h8L6.9 6 10 11.2H2L5.1 6Z"/></svg><b>기다리는 중</b><span>뒤에서 명령이 돌거나 아래 워커가 일하고 있습니다.</span></li>
+        <li class="s"><svg class="c-ask" viewBox="0 0 12 12" aria-hidden="true"><path class="mark" d="M6 .8 11.6 11H.4Z"/></svg><b>확인 대기</b><span>사람의 확인이나 답을 기다립니다.</span></li>
+        <li class="s"><svg class="c-idle" viewBox="0 0 12 12" aria-hidden="true"><rect class="mark" x="1.5" y="1.5" width="9" height="9" rx="1"/></svg><b>놀고 있음</b><span>멈춘 지 10분이 넘었습니다.</span></li>
+        <li class="s"><svg class="c-rest" viewBox="0 0 12 12" aria-hidden="true"><circle class="hollow" cx="6" cy="6" r="4"/></svg><b>쉬는 중</b><span>멈춘 지 10분이 안 됐거나, 언제 멈췄는지 모릅니다.</span></li>
+        <li class="s"><svg class="c-done" viewBox="0 0 12 12" aria-hidden="true"><path class="hollow" d="M1.5 6.4 4.7 9.6 10.6 2.8"/></svg><b>끝남</b><span>맡은 일을 끝냈다고 알린 세션입니다.</span></li>
+        <li class="s"><svg class="c-lost" viewBox="0 0 12 12" aria-hidden="true"><path class="hollow" d="M2 2l8 8M10 2 2 10"/></svg><b>고아</b><span>일을 맡긴 작업반장이 닫혀 혼자 남은 워커입니다.</span></li>
+        <li class="s"><svg class="c-rest" viewBox="0 0 12 12" aria-hidden="true"><path class="hollow" d="M1.5 2.5h9v7h-9Z"/></svg><b>빈 셸</b><span>에이전트도, 도는 명령도 없는 자리입니다.</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap two" id="need">
+    <h2>먼저 있어야 하는 것</h2>
+    <ul class="plain">
+      <li><b>허더 0.9.5 이상.</b> <a href="https://herdr.dev">herdr.dev</a>에서 받습니다. 허더가 켜져 있어야 세션이 보입니다.</li>
+      <li><b>ide-mod (선택).</b> 작업반장과 워커의 연결은 <a href="https://github.com/jkf87/ide-mod" class="nb">ide-mod</a>가 남긴 기록에서 읽습니다. 기록이 없으면 모든 세션이 「혼자 도는 세션」에 모입니다. 그때는 캔버스에서 작업반장을 손으로 정할 수 있습니다.</li>
+      <li><b>같은 컴퓨터의 허더.</b> 앱은 자기가 설치된 컴퓨터의 허더만 봅니다. 윈도우 앱은 WSL 안에서 켠 허더를 보지 못합니다. SSH로 붙인 다른 컴퓨터의 세션도 보이지 않습니다.</li>
+      <li><b>맥.</b> <span id="need-mac">필요한 macOS 판은 설치 파일과 함께 적습니다.</span></li>
+      <li><b>윈도우.</b> <span id="need-win">필요한 Windows 판은 설치 파일과 함께 적습니다.</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap two" id="install">
+    <h2>설치와 경고 넘기기</h2>
+    <div>
+      <p>애플과 마이크로소프트의 유료 서명을 받지 않은 앱이라 처음 한 번 경고가 나옵니다. 이 페이지에서 받은 파일인지 <a href="#files">SHA-256으로 확인</a>한 뒤 아래 순서로 넘기세요.</p>
+      <div class="pair">
+        <div class="box">
+          <h3>맥</h3>
+          <ol>
+            <li>dmg 파일을 열고 허더 캔버스를 「응용 프로그램」으로 끌어 놓습니다.</li>
+            <li>「응용 프로그램」에서 허더 캔버스를 엽니다. 경고가 나오면 「완료」를 누릅니다.</li>
+            <li>시스템 설정 → 개인정보 보호 및 보안을 열고 「보안」까지 내립니다.</li>
+            <li>허더 캔버스 옆의 「그래도 열기」를 누릅니다. 단추가 없으면 2번을 다시 합니다.</li>
+            <li>한 번 더 「그래도 열기」를 누르고 맥의 로그인 암호를 넣습니다.</li>
+          </ol>
+        </div>
+        <div class="box">
+          <h3>윈도우</h3>
+          <ol>
+            <li>받은 설치 파일을 엽니다.</li>
+            <li>「Windows의 PC 보호」 창이 나오면 「추가 정보」를 누릅니다.</li>
+            <li>아래에 생긴 「실행」을 누릅니다.</li>
+            <li>안내를 따라 설치합니다. 지금 로그인한 사용자에게만 설치됩니다.</li>
+          </ol>
+          <p>「실행」이 없거나 스마트 앱 컨트롤이 막으면 그 컴퓨터에는 설치할 수 없습니다. 보안 설정은 끄지 마세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap two" id="care">
+    <h2>조심할 것</h2>
+    <ul class="plain">
+      <li><b>「닫기」는 허더의 실제 세션을 닫습니다.</b> 그 안에서 돌던 프로그램도 함께 끝납니다. 다시 열기는 대화를 이어 여는 기능이라, 끝난 프로그램까지 살리지는 못합니다.</li>
+      <li><b><code>nohup</code>으로 떼어 낸 명령은 알아채지 못합니다.</b> 그런 명령을 돌리는 세션은 닫기 전에 허더에서 직접 확인하세요.</li>
+      <li><b>claude, codex, agy가 아닌 에이전트는 되살리지 못합니다.</b> OpenCode나 Gemini 같은 에이전트도 목록에 보이고 닫을 수 있지만, 닫은 대화를 이 앱에서 다시 열 수는 없습니다.</li>
+      <li><b>닫기 전 화면의 글이 컴퓨터에 남습니다.</b> 세션을 닫을 때 마지막 300줄까지 파일로 저장합니다. 화면에 비밀번호나 키가 있었다면 그것도 함께 남습니다.</li>
+      <li><b>갈구기로 보낸 글은 에이전트가 바로 받습니다.</b> 그 에이전트의 사용량이 듭니다.</li>
+    </ul>
+  </section>
+
+  <section class="wrap two" id="env">
+    <h2>확인한 환경</h2>
+    <div class="pair">
+      <div class="box"><h3>직접 확인한 것</h3><ul id="tested"><li>설치 파일이 나오면 적습니다.</li></ul></div>
+      <div class="box"><h3>확인하지 않은 것</h3><ul id="untested"><li>설치 파일이 나오면 적습니다.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="wrap two" id="files">
+    <h2>파일 확인</h2>
+    <div>
+      <p id="ver">1.0.1</p>
+      <div class="pair">
+        <div class="box"><h3>맥</h3><p><code id="name-mac">준비 중</code></p><p>크기: <span id="size-mac">준비 중</span></p><p>SHA-256: <code id="sum-mac">준비 중</code></p></div>
+        <div class="box"><h3>윈도우</h3><p><code id="name-win">준비 중</code></p><p>크기: <span id="size-win">준비 중</span></p><p>SHA-256: <code id="sum-win">준비 중</code></p></div>
+      </div>
+      <details>
+        <summary>받은 파일과 견주는 법</summary>
+        <p>아래 명령이 찍는 값이 위의 SHA-256과 같으면 같은 파일입니다.</p>
+        <p>맥, 터미널</p><pre><code>shasum -a 256 ~/Downloads/<span id="cmd-mac">파일이름.dmg</span></code></pre>
+        <p>윈도우, PowerShell</p><pre><code>Get-FileHash ~\Downloads\<span id="cmd-win">파일이름.exe</span></code></pre>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap two" id="terms">
+    <h2>개인정보와 약관</h2>
+    <div>
+      <p>허더 캔버스는 사용 기록을 모으지 않고, 새 판이 나왔는지 스스로 확인하지 않습니다. 이 페이지에도 쿠키와 추적기가 없습니다.</p>
+      <p>무료로 쓸 수 있고, 소스는 공개하지 않습니다. <a href="LICENSE.ko.txt">사용 약관</a>과 <a href="NOTICES.txt">오픈소스 고지</a>를 보세요.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>만든 이: 코난쌤 · <a href="https://github.com/jkf87/herdr-canvas/issues">문제 알리기</a></p>
+  <p>허더 공식 앱이 아닙니다. 허더를 만든 곳과 관계가 없습니다.</p>
+</footer>
+</body>
+</html>

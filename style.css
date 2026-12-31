@@ -1,0 +1,87 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f5f3; --dot: #d6d9d3; --card: #fff; --ink: #1d211e; --sub: #5d665f; --line: #dfe2dc; --link: #a9b1aa; --hover: #eef0ec;
+  --work: #15803d; --ask: #c2410c; --idle: #946200; --rest: #6b746d; --done: #2563a8; --wait: #6d4bb8; --lost: #b4233c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151816; --dot: #2b302c; --card: #1f2321; --ink: #e9ece8; --sub: #a3aca5; --line: #353b37; --link: #59625b; --hover: #2a2f2c;
+    --work: #4ec77a; --ask: #f58b51; --idle: #dcab3c; --rest: #98a29a; --done: #7db4ee; --wait: #b79af0; --lost: #f27a8c;
+  }
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.7 Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere }
+a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--link) }
+a:hover { text-decoration-color: currentColor }
+:focus-visible { outline: 2px solid var(--done); outline-offset: 3px; border-radius: 4px }
+img { display: block; max-width: 100%; height: auto }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0 }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--card); padding: 8px 14px; z-index: 2 }
+.skip:focus { top: 12px }
+.sub { color: var(--sub); font-size: 15px }
+
+.hero { background: radial-gradient(var(--dot) 1px, transparent 1.4px) 0 0 / 18px 18px; border-bottom: 1px solid var(--line); padding: 20px 0 56px }
+nav { display: flex; align-items: center; justify-content: space-between; gap: 16px }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; white-space: nowrap }
+nav ul { display: flex; gap: 22px; list-style: none; padding: 0; font-size: 15px }
+h1 { font-size: clamp(30px, 5vw, 50px); line-height: 1.24; letter-spacing: -.025em; margin: 64px 0 18px; max-width: 15em; text-wrap: balance }
+.lead { max-width: 38em; font-size: 18px }
+.notice { margin-top: 12px; font-weight: 600 }
+.get { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 12px }
+.dl { display: grid; gap: 1px; min-width: 264px; padding: 13px 20px; border-radius: 10px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); text-decoration: none; line-height: 1.5 }
+.dl span { font-size: 14px }
+.dl[href]:hover { opacity: .88 }
+.dl[aria-disabled] { background: var(--card); color: var(--sub); border: 1px dashed var(--link); cursor: default }
+.shot img { width: 100%; border: 1px solid var(--line); border-radius: 12px }
+.shot figcaption { color: var(--sub); font-size: 14px; margin-top: 10px }
+.first { margin-top: 44px }
+
+section { padding: 60px 0; border-bottom: 1px solid var(--line) }
+h2 { font-size: 26px; line-height: 1.35; letter-spacing: -.015em; text-wrap: balance }
+h3 { font-size: 19px; line-height: 1.45 }
+.job { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px; align-items: start; margin-top: 36px }
+.job + .job { margin-top: 64px }
+.job p { margin-top: 10px }
+.job.text { display: block; max-width: 38em }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 20px 44px }
+.two p + p, .two ul + p, .two p + ul, .two ol + p { margin-top: 12px }
+.plain, .states { list-style: none; padding: 0 }
+.plain li { padding: 11px 0; border-top: 1px solid var(--line) }
+.plain li:first-child { border: 0; padding-top: 0 }
+.states li { display: grid; grid-template-columns: 20px 7em minmax(0, 1fr); gap: 0 8px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line) }
+.states li:first-child { border: 0; padding-top: 0 }
+.states svg { width: 14px; height: 14px; align-self: center }
+.hollow { fill: none; stroke: currentColor; stroke-width: 2 }
+.mark { fill: currentColor }
+.c-work { color: var(--work) } .c-wait { color: var(--wait) } .c-ask { color: var(--ask) } .c-idle { color: var(--idle) } .c-rest { color: var(--rest) } .c-done { color: var(--done) } .c-lost { color: var(--lost) }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px }
+.two > .pair { margin-top: 0 }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px }
+.box ol { padding-left: 1.3em; margin-top: 10px }
+.box ol li + li { margin-top: 8px }
+.box p, .box ul { margin-top: 10px }
+.box ul { padding-left: 1.2em }
+code { font: 14px/1.6 ui-monospace, Menlo, Consolas, "Apple SD Gothic Neo", "Malgun Gothic", monospace; overflow-wrap: anywhere; word-break: break-all }
+b code { font-weight: 700 }
+.nb { white-space: nowrap }
+pre { margin: 6px 0 14px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; white-space: pre-wrap }
+details { margin-top: 18px }
+summary { cursor: pointer; font-weight: 600 }
+footer { padding: 32px 0 56px; color: var(--sub); font-size: 15px }
+
+@media (max-width: 800px) {
+  body { font-size: 16px }
+  .job, .two, .pair { grid-template-columns: minmax(0, 1fr) }
+  .job { gap: 20px }
+  section { padding: 44px 0 }
+  h1 { margin-top: 44px }
+}
+@media (max-width: 480px) {
+  nav ul { gap: 14px }
+  .dl { width: 100% }
+  .states li { grid-template-columns: 20px minmax(0, 1fr) }
+  .states li > span:last-child { grid-column: 2 }
+}
